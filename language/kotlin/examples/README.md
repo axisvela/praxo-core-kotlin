@@ -1,0 +1,50 @@
+# PRAXO-CORE Kotlin Sample
+
+Kotlin consumes the Java Core; it is a sample, not a second contract
+implementation. The sample runs on the JVM.
+
+## Build and run
+
+```bash
+# Compile the Java Core first.
+find language/java/src/main/java -name '*.java' > java-sources.txt
+javac -d language/java/build/classes @java-sources.txt
+
+# Then compile and run the Kotlin sample.
+kotlinc -cp language/java/build/classes -include-runtime -d language/kotlin/examples/sample.jar language/kotlin/examples/sample.kt
+java -cp language/kotlin/examples/sample.jar:language/java/build/classes SampleKt
+```
+
+CI installs Kotlin and runs the same sample.
+
+## Usage
+
+```kotlin
+val model = object : Model {
+    override fun generate(request: Request): Response =
+        Response.of(Message.of("assistant", "hello"))
+}
+
+val options = AgentOptions(model)
+options.tools = registry
+options.policy = policy
+options.scope = ToolScope.named("echo")
+val result = Agent(options).run(Session("demo"), "hello")
+println(result.output)
+```
+
+Tools, middleware, memory, checkpoints, policy, and streaming are the Java Core
+APIs; do not create a separate Kotlin core.
+
+## Representative Chain and Governance
+
+Kotlin uses the Java Core directly. Run the host language examples instead of
+creating a separate Kotlin chain:
+
+- [Java representative chain](https://github.com/axisvela/praxo-core-java/tree/main/language/java/examples/representative-chain)
+- [Java advanced delegation](https://github.com/axisvela/praxo-core-java/blob/main/language/java/examples/advanced-delegation/README.md)
+
+## Release
+
+Sample source version `0.11.0`, bound to `SPEC_VERSION` `0.4.0` and
+`java/v0.27.0`. No separate package; Kotlin ships with the Java Core.
