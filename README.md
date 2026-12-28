@@ -1,6 +1,6 @@
 # PRAXO-CORE for Kotlin
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Kotlin consumes the Java Core classes. This is a sample, not an independent contract implementation. Sample source version `0.11.0` is bound to `SPEC_VERSION` `0.4.0` and `java/v0.27.0`; no separate package is published.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Kotlin consumes the Java Core classes. This is a sample, not an independent contract implementation. Sample source version `0.11.0` is bound to `SPEC_VERSION` `0.4.0` and `java/v0.28.0`; no separate package is published.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ This repository contains sample tutorials, examples, and reference applications 
 - Host documentation: https://axisvela.github.io/praxo-core/languages/java/
 - Host Gradle (Kotlin DSL): `implementation("com.axisvela:praxo-core:0.20.0")`
 - Host Gradle (Groovy DSL): `implementation 'com.axisvela:praxo-core:0.20.0'`
-- Host source release JAR before Maven Central publication: [`praxo-core-0.27.0.jar`](https://github.com/axisvela/praxo-core/releases/tag/java/v0.27.0) (`implementation(files("libs/praxo-core-0.27.0.jar"))`)
+- Host source release JAR before Maven Central publication: [`praxo-core-0.28.0.jar`](https://github.com/axisvela/praxo-core/releases/tag/java/v0.28.0) (`implementation(files("libs/praxo-core-0.28.0.jar"))`)
 
 Sample instructions live in [`language/kotlin/README.md`](language/kotlin/README.md) and [`language/kotlin/examples/README.md`](language/kotlin/examples/README.md). Those commands use canonical monorepo paths; in this standalone sample mirror, use the host Core checkout or package and adapt the import/classpath as documented by the host Core.
 
